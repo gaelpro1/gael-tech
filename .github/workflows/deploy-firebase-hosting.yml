@@ -34,7 +34,7 @@ jobs:
           export_environment_variables: true
 
       - name: Install Firebase CLI
-        run: npm install --global firebase-tools
+        run: npm install --global firebase-tools@15.22.3
 
       - name: Verify Firebase Authentication
         run: firebase projects:list --non-interactive
