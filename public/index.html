@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071126">
+  <meta name="description" content="GAEL TECH referral rewards platform.">
+  <title>GAEL TECH — Earn by Referring</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="crown">♛</span><span>GAEL <b>TECH</b></span></a>
+  <nav><a href="#how">How it works</a><a href="#support">Support</a><button id="openLogin" class="btn outline">Login</button></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A DRC REFERRAL REWARDS PLATFORM</p>
+    <h1>Invite friends.<br><em>Earn rewards.</em></h1>
+    <p class="lead">Join GAEL TECH, share your referral link, and track eligible referral rewards from your dashboard.</p>
+    <div class="actions"><button class="btn primary" id="openRegister">Create account</button><a class="btn outline" href="#how">Learn more</a></div>
+    <p class="small muted">Rewards are subject to verification and the published programme rules.</p>
+  </div>
+  <div class="hero-card"><div class="glow"></div><div class="crown-big">♛</div><div class="logo-text">GAEL <strong>TECH</strong></div><p>CONNECT · REFER · GROW</p></div>
+</section>
+<section id="how" class="how">
+  <p class="eyebrow">SIMPLE STEPS</p><h2>How it works</h2>
+  <div class="steps"><article><b>01</b><h3>Create an account</h3><p>Register with your email and a secure password.</p></article><article><b>02</b><h3>Share your link</h3><p>Invite friends using your unique referral link.</p></article><article><b>03</b><h3>Get verified</h3><p>Eligible referrals are checked before rewards are credited.</p></article><article><b>04</b><h3>Request withdrawal</h3><p>Submit a withdrawal request using a supported mobile-money method.</p></article></div>
+</section>
+<section id="dashboard" class="dashboard hidden">
+  <div class="section-head"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Dashboard</h2></div><button id="logout" class="btn outline">Log out</button></div>
+  <div class="stats"><div class="stat"><span>Available balance</span><strong id="balance">0 FC</strong></div><div class="stat"><span>Referral code</span><strong id="refCode">—</strong></div><div class="stat"><span>Verified referrals</span><strong id="refCount">0</strong></div></div>
+  <div class="panel"><h3>Your invitation link</h3><div class="copyrow"><input id="refLink" readonly><button class="btn primary" id="copyLink">Copy link</button></div></div>
+  <div class="grid2"><div class="panel"><h3>Request a withdrawal</h3><form id="withdrawForm">
+    <label>Amount (FC)<input type="number" id="withdrawAmount" min="1" required></label>
+    <label>Payment method<select id="paymentMethod" required><option value="">Choose method</option><option>Orange Money</option><option>Airtel Money</option><option>M-Pesa</option></select></label>
+    <label>Recipient full name<input id="recipientName" required maxlength="80"></label>
+    <label>Mobile-money number<input id="recipientPhone" required maxlength="24" placeholder="+243…"></label>
+    <button class="btn primary" type="submit">Submit request</button><p class="small muted">Submitting a request does not transfer money. Never enter a PIN or OTP.</p>
+  </form></div><div class="panel"><h3>Recent activity</h3><div id="activity" class="activity muted">No activity yet.</div></div></div>
+</section>
+<section id="admin" class="dashboard hidden"><div class="section-head"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Admin review</h2></div><button id="refreshAdmin" class="btn outline">Refresh</button></div><div class="panel"><h3>Pending withdrawal requests</h3><div id="adminQueue" class="activity muted">No requests loaded.</div></div></section>
+<section id="support" class="support"><h2>Need help?</h2><p>Contact GAEL TECH support for account or referral questions.</p><p><a id="supportEmail" href="mailto:gaelmpango080@gmail.com">gaelmpango080@gmail.com</a> · <a id="supportPhone" href="#">WhatsApp support</a></p></section>
+</main>
+<footer>© <span id="year"></span> GAEL TECH. All rights reserved. <span class="muted">Rewards subject to verification and programme terms.</span></footer>
+<div id="authModal" class="modal hidden"><div class="modal-box"><button class="x" id="closeModal">×</button><p class="eyebrow">WELCOME TO GAEL TECH</p><h2 id="authTitle">Create your account</h2><form id="authForm"><label id="nameWrap">Full name<input id="fullName" maxlength="80"></label><label>Email<input type="email" id="email" required autocomplete="email"></label><label>Password<input type="password" id="password" required minlength="8" autocomplete="current-password"></label><label id="refWrap">Referral code (optional)<input id="referralCode" maxlength="20"></label><button class="btn primary full" id="authSubmit" type="submit">Create account</button></form><p id="authSwitch" class="switch">Already registered? <button id="switchMode">Login</button></p><p id="authMessage" class="small"></p></div></div>
+<div id="toast" class="toast"></div>
+<script src="app-config.js"></script><script src="firebase-config.js"></script><script type="module" src="app.js"></script>
+</body></html>

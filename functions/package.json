@@ -1,0 +1,7 @@
+{
+  "name": "gael-tech-functions",
+  "private": true,
+  "engines": { "node": "20" },
+  "scripts": { "serve": "firebase emulators:start --only functions", "deploy": "firebase deploy --only functions", "set-admin": "node scripts/set-admin.js" },
+  "dependencies": { "firebase-admin": "^12.1.0", "firebase-functions": "^5.0.1" }
+}
