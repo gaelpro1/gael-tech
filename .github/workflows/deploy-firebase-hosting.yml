@@ -40,4 +40,4 @@ jobs:
         run: firebase projects:list --non-interactive --debug
 
       - name: Deploy GAEL TECH
-        run: firebase deploy --only hosting --project gael-tech --non-interactive
+        run: firebase deploy --only hosting --project gael-tech --non-interactive --debug
