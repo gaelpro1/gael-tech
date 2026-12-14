@@ -37,7 +37,7 @@ jobs:
         run: npm install --global firebase-tools@15.22.3
 
       - name: Verify Firebase Authentication
-        run: firebase projects:list --non-interactive
+        run: firebase projects:list --non-interactive --debug
 
       - name: Deploy GAEL TECH
         run: firebase deploy --only hosting --project gael-tech --non-interactive
