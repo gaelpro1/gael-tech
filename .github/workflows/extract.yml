@@ -1,11 +1,11 @@
-.name: Extract GAEL TECH Website
+name: Extract GAEL TECH Website
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'GAEL_TECH_Ready_For_GitHub.zip'
       - '.github/workflows/extract.yml'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,15 +14,17 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Get repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Extract website
         run: |
-          unzip -o GAEL_TECH_Ready_For_GitHub.zip -d .
+          unzip -o GAEL_TECH_Ready_For_GitHub.zip -d extracted
+          cp -r extracted/. .
+          rm -rf extracted
           rm GAEL_TECH_Ready_For_GitHub.zip
 
-      - name: Save extracted files
+      - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
