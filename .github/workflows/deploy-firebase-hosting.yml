@@ -34,7 +34,7 @@ steps:
       export_environment_variables: true
 
   - name: Install Firebase CLI
-    run: npm install --global firebase-tools@15.22.3
+  run: npm install --global firebase-tools@15.22.1
 
   - name: Deploy GAEL TECH
     run: firebase deploy --only hosting --project gael-tech --non-interactive
